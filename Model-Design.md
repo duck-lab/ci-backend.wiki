@@ -66,8 +66,10 @@ isAutoCheckIn: boolean        // 自动checkIn，子项目专用，当母项目c
 Sing is the mapping of user and events (checkedIned and non-checkIned)
 
 ```
+id: string              // uuid
 uid: string             // UserId
 eid: string             // EventId
 mobile: number          // MobileNo 当用户未注册的时候使用mobile进行关联
+signcode: string        // 签到使用的二维码
 isSigned: boolean       // 是否签到 默认位false，当有User和event的关联，且isSigned位false的时候，表示用户以注册(限制注册用户checkIn场景使用。)
 ```
