@@ -26,9 +26,9 @@ mobile: number
 Organizer is a mapping of users and events with roles
 
 ```
-uid: string
-eid: string
-role: string
+uid: string                // uid 也是 Organizer的 id
+eid: string                // eid
+role: string               // 角色 [`Admin`, `Manager`, `Viewer`] `管理员（增删改查）`， `维护理者(改查)`， `访问者`
 ```
 
 ## Event
