@@ -3,21 +3,21 @@
 User is the users of this system (include organizer and participant)
 
 ```
-objectId: string            // uuid
-mobilePhoneNumber: string   // 手机号，当用户未注册时可使用手机号来验证身份。
+_id: string                 // uuid
+password: string            // 密码，加密的密码
+secretSalt: string          // 加密密码盐
+mobile: string              // 手机号，当用户未注册时可使用手机号来验证身份（不会创建user）。
 email: string               // Email
+nickName: string            // 昵称
 reanName: string            // 姓名
-username: string            // 昵称
 country: string             // 国家
 province: string            // 省市
 city: string                // 城市
 address: string             // 地址
 wechatOpenId: string        // openId
 wechatUnionId: string       // unionId
-* contacts: [{              // 联系人，在某些场景通过一个账号checkIn多人时使用，使用手机号查询
-name: string
-mobile: number
-}]
+isMobileVerified: boolean   // 手机号是否验证过
+isEmailVerified: boolean    // 电子邮件是否验证过
 ```
 
 ## Organizer
