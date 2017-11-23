@@ -20,13 +20,14 @@ isMobileVerified: boolean   // 手机号是否验证过
 isEmailVerified: boolean    // 电子邮件是否验证过
 ```
 
-## Organizer
+## Organizers
 Organizer is a mapping of users and events with roles
 
 ```
-uid: string                   // uid 也是 Organizer的 id
-eventId: string               // eid
-* role: string                // 角色 [`Admin`, `Manager`, `Viewer`] `管理员（增删改查）`， `维护理者(改查)`， `访问者`
+_id: string               // uuid
+userId: objectId          // user id
+eventId: objectId         // event id
+role: string              // 角色 [`Admin`, `Manager`, `Viewer`] `管理员（增删改查）`， `维护理者(改查)`， `访问者`
 ```
 
 ## Event
