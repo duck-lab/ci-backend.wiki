@@ -60,14 +60,14 @@ nestedEvents: [objectId]       // 子Event，项目中包含的子项目。
 isAutoCheckIn: boolean         // 自动checkIn，子项目专用，当母项目checkIn之后，对应的子项目是否自动checkIn
 ```
 
-## Sign
-Sing is the mapping of user and events (checkedIned and non-checkIned)
+## Register
+Register is the mapping of user and events (checkedIned and non-checkIned) with status mangement
 
 ```
-id: string              // uuid
-uid: string             // UserId
-eid: string             // EventId
-mobile: number          // MobileNo 当用户未注册的时候使用mobile进行关联
-signcode: string        // 签到使用的二维码
-isSigned: boolean       // 是否签到 默认位false，当有User和event的关联，且isSigned位false的时候，表示用户以注册(限制注册用户checkIn场景使用。)
+_id: string             // uuid
+userId: objectId        // UserId
+eventId: objectId       // EventId
+mobile: string          // MobileNo 当用户未注册的时候使用mobile进行关联
+registCode: string      // 签到使用的二维码
+isRegisted: boolean     // 是否签到 默认位false，当有User和event的关联，且isSigned位false的时候，表示用户以注册(限制注册用户checkIn场景使用。)
 ```
