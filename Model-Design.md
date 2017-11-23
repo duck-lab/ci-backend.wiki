@@ -24,7 +24,7 @@ isEmailVerified: boolean    // 电子邮件是否验证过
 Organizer is a mapping of users and events with roles
 
 ```
-_id: string                   // uid 也是 Organizer的 id
+uid: string                   // uid 也是 Organizer的 id
 eventId: string               // eid
 * role: string                // 角色 [`Admin`, `Manager`, `Viewer`] `管理员（增删改查）`， `维护理者(改查)`， `访问者`
 ```
@@ -33,7 +33,7 @@ eventId: string               // eid
 Event is events that been created in this project
 
 ```
-objectId: string                 // uuid
+_id: string                      // uuid
 title: string                    // 标题，活动名称
 postImage: string                // 活动背景图片
 * repeatType: string              // 重复， [`NONE`, `BY_DAY`, `BY_MONTH`] 不重复，每日，每周，每月
