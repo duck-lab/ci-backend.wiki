@@ -24,7 +24,7 @@ isEmailVerified: boolean    // 电子邮件是否验证过
 Organizer is a mapping of users and events with roles
 
 ```
-userId: string                // uid 也是 Organizer的 id
+_id: string                   // uid 也是 Organizer的 id
 eventId: string               // eid
 * role: string                // 角色 [`Admin`, `Manager`, `Viewer`] `管理员（增删改查）`， `维护理者(改查)`， `访问者`
 ```
@@ -33,30 +33,31 @@ eventId: string               // eid
 Event is events that been created in this project
 
 ```
-objectId: string                    // uuid
-title: string                       // 标题，活动名称
-repeatType: string                  // 重复， [`NONE`, `BY_DAY`, `BY_MONTH`] 不重复，每日，每周，每月
-repeatConfig: [number]              // 重复的配置 [1,2,3]
-startAt: date                       // 开始时间
-endAt: date                         // 结束时间
-country: string                     // 国家
-province: string                    // 省市
-city: string                        // 城市
-address: string                     // 地址
-organizer:{                         // 组织者信息
-  name: string                      // 名称
-  logo: string                      // logo地址
-  contact: string                   // 联系电话
-  email: string                     // 联系Email
-  address: string                   // 组织者地址
-  site: string                      // 组织者网站
-}
-limitParticipantAmount: number      // 限定人数
-isRegisteredOnly: boolean           // 仅限定注册人员
-checkInType: [string]               // 签到类型 [`QR_CODE_GENERAL`, `QR_CODE_INDEPENDENT`, `SCAN`] `通用二维码`，`独立二维码`, `扫描`
-redirect: string                    // 重定向，签到成功后重定向地址
-nestedEvents: [string]              // 子Event，项目中包含的子项目。
-isAutoCheckIn: boolean              // 自动checkIn，子项目专用，当母项目checkIn之后，对应的子项目是否自动checkIn
+objectId: string                 // uuid
+title: string                    // 标题，活动名称
+postImage: string                // 活动背景图片
+* repeatType: string              // 重复， [`NONE`, `BY_DAY`, `BY_MONTH`] 不重复，每日，每周，每月
+* repeatConfig: [number]          // 重复的配置 [1,2,3]
+checkInStartAt: date            // 签到开始时间
+checkInEndAt: date              // 签到结束时间
+country: string                 // 国家
+province: string                // 省市
+city: string                    // 城市
+address: string                 // 地址
+organizer:[{                    // 组织者信息
+  name: string                  // 名称
+  logo: string                  // logo地址
+  contact: string               // 联系电话
+  email: string                 // 联系Email
+  address: string               // 组织者地址
+  site: string                  // 组织者网站
+}]
+limitCheckInAmount: number     // 限定人数
+isRegisteredOnly: boolean      // 仅限定注册人员
+checkInType: [string]          // 签到类型 [`QR_CODE_GENERAL`, `QR_CODE_INDEPENDENT`, `SCAN`] `通用二维码`，`独立二维码`, `扫描`
+redirect: string               // 重定向，签到成功后重定向地址
+nestedEvents: [objectId]       // 子Event，项目中包含的子项目。
+isAutoCheckIn: boolean         // 自动checkIn，子项目专用，当母项目checkIn之后，对应的子项目是否自动checkIn
 ```
 
 ## Sign
