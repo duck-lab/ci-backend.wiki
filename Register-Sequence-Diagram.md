@@ -78,7 +78,7 @@ API-->CD: 200 {redirect, recoginzeCode}
 
 使用场景： 组织者人工扫描用户二维码
 
-<img width="555" alt="cki-scan-by-organizer" src="https://user-images.githubusercontent.com/2676686/33217976-7897518c-d175-11e7-9283-0a78cfb8713a.png">
+<img width="555" alt="cki-scan-by-organizer" src="https://user-images.githubusercontent.com/2676686/33218290-04e0fe08-d177-11e7-95ad-5ba6ece2513c.png">
 
 ```
 # SCAN_BY_ORGANIZER
@@ -103,7 +103,6 @@ else [ By Mobile ]
   CD->CD: Get mobile code
   CD->API: GET /register/event/:eid?mobile=xxx&code=xxx
   API->API: Verify Mobile
-  API->API: Verify regist code
   API->API: Fetch Event Info
   API->API: Fetch/Create registe item
 end
