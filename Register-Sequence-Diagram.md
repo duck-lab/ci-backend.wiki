@@ -6,9 +6,9 @@
 
 ## 扫固定码签到 [FIXED-QR-CODE]
 
-使用场景： 提前注册的场景 | 无限制参加的场景(统计用)
+使用场景： 提前注册(只需要到场认证)的场景 | 无限制参加的场景(统计用)
 
-<img width="600" alt="cki-fixed-qr-code" src="https://user-images.githubusercontent.com/2676686/33216183-b99f7734-d16d-11e7-9724-8c204fb5a512.png">
+<img width="600" alt="cki-fixed-qr-code" src="https://user-images.githubusercontent.com/2676686/33216957-008f6ac0-d171-11e7-9a20-58bd2e82f1c6.png">
 
 ```
 # FIXED_QR_CODE
@@ -18,7 +18,7 @@ participant "Organizer" as OD
 participant API
 
 OD->API: GET /event/:id/qrcode?token=xxx
-API-->OD: QR Code(info)
+API-->OD: QR Code(eid)
 
 CD->CD: Scan QR code
 
@@ -35,5 +35,41 @@ end
 
 API->API: Regist user to event
 
-API-->CD: 200 {redirect, registCode}
+API-->CD: 200 {redirect, recoginzeCode}
+```
+
+## 扫固定码签到 [FIXED-QR-CODE]
+
+使用场景： 现场注册(一人一码，防止不到场注册)
+
+<img width="701" alt="cki-random-qr-code" src="https://user-images.githubusercontent.com/2676686/33216958-0372c4e4-d171-11e7-87f4-b9b6d25bc003.png">
+
+```
+# RANDOM_QR_CODE
+
+participant "Client" as CD
+participant "Organizer" as OD
+participant API
+
+OD->API: GET /event/:id/qrcode?token=xxx
+API-->OD: QR Code(eid, registCode)
+
+CD->CD: Scan QR code
+
+alt [ By Account ]
+  CD->API:login
+  API-->CD:token
+  CD->API: POST /register?token=xxx {uid:xxx, eid:xxx, code:xxx}
+  API->API: Fetch User Info
+  API->API: Fetch Event Info
+  API->API: Verify regist code
+else [ By Mobile ]
+  CD->API: POST /register?token=xxx {mobile:xxx, code:xxx, registCode:xxx,  eid:xxx}
+  API->API: Verify Mobile
+  API->API: Verify regist code
+end
+
+API->API: Regist user to event
+
+API-->CD: 200 {redirect, recoginzeCode}
 ```
