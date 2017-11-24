@@ -38,7 +38,7 @@ API->API: Regist user to event
 API-->CD: 200 {redirect, recoginzeCode}
 ```
 
-## 扫固定码签到 [FIXED-QR-CODE]
+## 扫固定码签到 [RANDOM-QR-CODE]
 
 使用场景： 现场注册(一人一码，防止不到场注册)
 
@@ -70,6 +70,51 @@ else [ By Mobile ]
 end
 
 API->API: Regist user to event
+
+API-->CD: 200 {redirect, recoginzeCode}
+```
+
+## 组织者扫用户码 [SCAN-BY-ORGANIZER]
+
+使用场景： 组织者人工扫描用户二维码
+
+<img width="555" alt="cki-scan-by-organizer" src="https://user-images.githubusercontent.com/2676686/33217976-7897518c-d175-11e7-9283-0a78cfb8713a.png">
+
+```
+# SCAN_BY_ORGANIZER
+
+participant "Client" as CD
+participant "Organizer" as OD
+participant API
+
+OD->OD: Open Scaner
+
+CD->CD: Open Client
+
+alt [ By Account ]
+  CD->API:login
+  API-->CD:token
+  CD->CD: Open Event
+  CD->API: GET /register/event/:eid?token=xxx 
+  API->API: Fetch User Info
+  API->API: Fetch Event Info
+  API->API: Fetch/Create registe item
+else [ By Mobile ]
+  CD->CD: Get mobile code
+  CD->API: GET /register/event/:eid?mobile=xxx&code=xxx
+  API->API: Verify Mobile
+  API->API: Verify regist code
+  API->API: Fetch Event Info
+  API->API: Fetch/Create registe item
+end
+
+API-->CD: QR Code(registerId)
+OD->OD: Scan QR code
+OD->API: PUT /register/:id/checkin
+
+loop
+ CD->API: GET /register/:id
+end
 
 API-->CD: 200 {redirect, recoginzeCode}
 ```
